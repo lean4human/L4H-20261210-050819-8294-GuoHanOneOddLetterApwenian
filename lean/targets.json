@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050819-8294-GuoHanOneOddLetterApwenian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Sigma\\subseteq\\mathbb{N}$ be a finite alphabet whose only odd element is $1$. Let $a=(a(n))_{n\\ge 0}$ be a purely automatic sequence over $\\Sigma$, meaning that it is a fixed point of a $p$-uniform morphism $\\sigma$ on $\\Sigma$ for some integer $p\\ge 2$.\n\nIs $a$ apwenian if and only if it is period-doubling-like, that is,\n$$\n\\bigl(a(0)=1\\ \\text{and}\\ \\forall n\\ge 0,\\ a(n)\\equiv a(2n+1)+a(2n+2)\\pmod 2\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\forall n\\ge 0,\\ a(n)\\equiv P(n)\\pmod 2,\n$$\nwhere $P$ is the binary period-doubling sequence?",
+          "title": "Guo–Han Conjecture 2 on purely automatic apwenian sequences over alphabets with one odd letter",
+          "value": "The conjecture extends the paper’s classification on the alphabets {0, 1} and {0, 1, 2} to arbitrary finite alphabets having just one odd letter. It characterizes the parity pattern of purely automatic apwenian sequences, which the paper relates to Hankel determinants, rational approximation and perfect linear complexity profiles."
+        },
+        "zh": {
+          "statement": "设 $\\Sigma\\subseteq\\mathbb{N}$ 为有限字母表，其中唯一的奇数元素是 $1$。设 $a=(a(n))_{n\\ge 0}$ 为 $\\Sigma$ 上的纯自动序列，即存在整数 $p\\ge 2$ 及 $\\Sigma$ 上的 $p$-等长态射 $\\sigma$，使得 $a$ 是 $\\sigma$ 的不动点。\n\n问 $a$ 是 Apwenian 序列是否当且仅当它是类周期倍增序列，即\n$$\n\\bigl(a(0)=1\\ \\text{且}\\ \\forall n\\ge 0,\\ a(n)\\equiv a(2n+1)+a(2n+2)\\pmod 2\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\forall n\\ge 0,\\ a(n)\\equiv P(n)\\pmod 2,\n$$\n其中 $P$ 为二元周期倍增序列。",
+          "title": "Guo–Han 猜想 2（仅含一个奇数字母的纯自动 Apwenian 序列分类）",
+          "value": "该猜想把字母表 {0, 1} 和 {0, 1, 2} 上的分类推广到仅含一个奇数字母的任意有限字母表，刻画纯自动 Apwenian 序列的奇偶模式。原文将 Apwenian 序列与 Hankel 行列式、有理逼近及完美线性复杂度轮廓联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ying-Jun Guo",
+          "Guo-Niu Han"
+        ],
+        "locator": "§4, Conjecture 2, printed and PDF p. 11. The period-doubling-like condition is defined on p. 7 immediately before Theorem 2.",
+        "path": "README.md",
+        "prior_credit": "Guo and Han pose the full finite-alphabet equivalence in Conjecture 2. Their Theorem 2 establishes the case {0, 1, 2}, and they cite the binary case as already proved. TrureTuring’s fixed theorem GuoHan.result establishes the complete equivalence for all finite natural-number alphabets with 1 as the only odd letter.",
+        "revision": "1c8f5dec0692f866c03ea4798ae1ba3eef6cb44f",
+        "sha256": "2b7d51335afb31aa26ee5ddfaafe514fc537f1bcf3eb68eec295cb90d7cdd62b"
+      },
+      "state": "preparing",
+      "target_digest": "ee99d3bc76b8236fa3a16786395bf35574012acbdfbb36973c3b1e50b1e709a2"
+    }
+  }
 }
