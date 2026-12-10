@@ -24,6 +24,30 @@
           "value": "该猜想把字母表 {0, 1} 和 {0, 1, 2} 上的分类推广到仅含一个奇数字母的任意有限字母表，刻画纯自动 Apwenian 序列的奇偶模式。原文将 Apwenian 序列与 Hankel 行列式、有理逼近及完美线性复杂度轮廓联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is included, so the fixed-point equation includes the first block and the apwenian definition includes the exact initial value. Length p = 2 and the singleton alphabet {1} are covered by the same binders.",
+        "correspondence": {
+          "conclusion": "For each sequence under the hypotheses, exact head value 1 and the apwenian congruence at all natural indices together are equivalent to termwise congruence with the binary period-doubling sequence.",
+          "correspondence": "Finset ℕ models the alphabet, Fin p models the p indexed slots and the closure and range conditions restrict the ambient natural-valued functions. Equality of remainders models congruence. Each value of the recursive reference sequence is 0 or 1.",
+          "definitions": "Definition 1 and Eq. (1) on p. 1 give apwenianity. Section 2 on p. 2 gives the morphism and fixed-point definitions. Example 2 on p. 3 gives the binary recursion and §4 on p. 7 defines period-doubling-like by parity.",
+          "hypotheses": "The alphabet is finite, contains 1 and has no other odd letter. The sequence takes values in that alphabet and is fixed by a morphism from that alphabet to words over itself of an integer length p at least two, as in the opening of §4.",
+          "reviewer": "site-review-DKUzJN4j3kDv2BKlXVcpwXisZbewlJmr6sg4GcSG0hU",
+          "scope": "The frozen target is the full equivalence of Conjecture 2. The source paper gives the {0, 1, 2} case in Theorem 2 and cites the earlier binary result on p. 11. Conjecture 1 on p. 6 is a distinct level-generation problem.",
+          "source_statement": "Guo and Han, author version dated November 30, 2024, §4, p. 11, Conjecture 2, asks whether apwenian and period-doubling-like are equivalent on purely automatic sequences over finite alphabets of the specified form."
+        },
+        "dependencies": "The target imports Mathlib and defines apwenianity and the reference sequence internally. The target encodes neither the paper’s restricted theorem nor the later TrureTuring proof as a premise.",
+        "domains": "All letter values and sequence indices are natural numbers including zero. Morphism positions are zero-based and range through 0 to p − 1. The period-doubling reference sequence takes binary values.",
+        "evidence": {
+          "audit_sha256": "5df65f83622287de879db7c95b6ef8632c075d4023dd6f71979d9f24d136782f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad58a9e54092f3cebaa6e7fdc03504a9c76b5f43f188f07fbbbbab57720609ab"
+        },
+        "nonvacuity": "The period-doubling sequence over {0, 1} is a fixed point of the stated length-two substitution. It instantiates the alphabet, morphism and fixed-point premises and supplies the reference parity sequence itself.",
+        "preparer": "site-publication-1c8f5dec0692f866c03ea4798ae1ba3eef6cb44f",
+        "reviewer": "site-review-DKUzJN4j3kDv2BKlXVcpwXisZbewlJmr6sg4GcSG0hU",
+        "source_sha256": "2b7d51335afb31aa26ee5ddfaafe514fc537f1bcf3eb68eec295cb90d7cdd62b",
+        "target_digest": "ee99d3bc76b8236fa3a16786395bf35574012acbdfbb36973c3b1e50b1e709a2"
+      },
       "source": {
         "authors": [
           "Ying-Jun Guo",
@@ -35,7 +59,7 @@
         "revision": "1c8f5dec0692f866c03ea4798ae1ba3eef6cb44f",
         "sha256": "2b7d51335afb31aa26ee5ddfaafe514fc537f1bcf3eb68eec295cb90d7cdd62b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee99d3bc76b8236fa3a16786395bf35574012acbdfbb36973c3b1e50b1e709a2"
     }
   }
