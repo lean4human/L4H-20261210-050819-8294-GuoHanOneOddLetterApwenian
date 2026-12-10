@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton {1} is allowed, and zero is allowed as an even letter whenever included in Sigma.",
+      "clause": "alphabet",
+      "conclusion": "The equivalence holds for every alphabet satisfying both membership and the restriction on odd letters.",
+      "definitions": "Membership of 1 and the predicate x % 2 = 1 implying x = 1 together express that 1 is the unique odd letter.",
+      "dependencies": "Finset and remainder modulo two give the complete alphabet conditions without additional assumptions.",
+      "hypotheses": "The second premise applies only to letters in Sigma, and it leaves all even natural numbers eligible.",
+      "nonvacuity": "The paper’s alphabets {0, 1} and {0, 1, 2} each satisfy the frozen alphabet conditions.",
+      "quantifiers": "The binder ranges over all finite alphabets of natural-number letters, with no size parameter needed.",
+      "scope_and_credit": "Conjecture 2 on p. 11 gives 1 and arbitrary even letters. Section 2 on p. 2 sets the ambient domain of the letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In particular a(0) belongs to Sigma. The exact value 1 enters on the apwenian side of the equivalence.",
+      "clause": "sequence_range",
+      "conclusion": "The claimed equivalence concerns the particular sequence quantified along with its uniform morphism.",
+      "definitions": "The ambient function a : ℕ → ℕ together with its range premise represents an infinite word over Sigma.",
+      "dependencies": "The sequence representation uses the ambient natural numbers and the explicit range premise.",
+      "hypotheses": "The range constraint ensures that all letters appearing in the fixed-point identity lie in the morphism domain.",
+      "nonvacuity": "The binary period-doubling sequence supplies an infinite word in the allowed alphabet {0, 1}.",
+      "quantifiers": "Every sequence position n is a natural number, and membership in the alphabet is required for each one.",
+      "scope_and_credit": "Conjecture 2 on p. 11 quantifies over purely automatic sequences over the chosen alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two is allowed. Length-one codings are treated in §2 as a separate notion from the fixed points of length at least two considered here.",
+      "clause": "uniform_morphism",
+      "conclusion": "A witness of any admissible uniform length suffices for the same equivalence on the fixed sequence.",
+      "definitions": "The Fin p index gives each image word a common length p, with a natural number letter at each position.",
+      "dependencies": "Fin p and the closure premise interpret the morphism on Sigma. Values on letters outside Sigma play no role.",
+      "hypotheses": "The lower bound 2 ≤ p in Lean enforces the p ≥ 2 convention stated at the start of §4 on p. 7.",
+      "nonvacuity": "The substitution 1 ↦ 10 and 0 ↦ 11 exhibits a morphism of admissible uniform length two.",
+      "quantifiers": "Lean quantifies over every witness p and σ before stating a result depending only on a. This is equivalent to assuming a has some such witness.",
+      "scope_and_credit": "Section 2 on p. 2 defines uniformity and pure automaticity, and §4 on p. 7 fixes the length bound used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both r = 0 and r = p − 1 occur in Fin p, covering both ends of every image word.",
+      "clause": "morphism_closure",
+      "conclusion": "The closure premise makes the position function an endomorphism on words over the chosen alphabet by concatenation.",
+      "definitions": "A length-p word over Sigma is a list of p alphabet letters, represented here by its position function.",
+      "dependencies": "Concatenation is expressed for the fixed point by placing image blocks consecutively at n * p.",
+      "hypotheses": "Each alphabet letter has a complete image word, including letters that the sequence may never visit.",
+      "nonvacuity": "The two image words 10 and 11 both stay within {0, 1}, so the defining substitution meets the premise.",
+      "quantifiers": "For every s in Sigma and every position r in Fin p, the closure premise requires σ s r to belong to Sigma.",
+      "scope_and_credit": "The image-word interpretation and concatenation convention are those of §2 on p. 2 and Eq. (7) on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the equation includes the first block and forces its first letter to be a(0).",
+      "clause": "fixed_point",
+      "conclusion": "The fixed-point hypothesis supplies pure automaticity for the very sequence compared with period doubling.",
+      "definitions": "Index n * p + r in Lean is the same as pn + r in the manuscript, with r coerced from Fin p.",
+      "dependencies": "Every natural index lies in one of these blocks by quotient and remainder for p ≥ 2.",
+      "hypotheses": "The range premises make the image of a(n) an alphabet word. Requiring each slot equality expresses σ(a) = a.",
+      "nonvacuity": "The binary period-doubling recursion gives exactly the slots of its own length-two morphism.",
+      "quantifiers": "The identity is required at every natural index n and every legal zero-based offset r in the image block.",
+      "scope_and_credit": "Section 2 on p. 2 defines fixed points and §4 Eq. (7) on p. 7 writes the same fixed-point condition as a block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the congruence compares a(0) with a(1) + a(2) modulo two, in addition to the head value.",
+      "clause": "apwenian",
+      "conclusion": "The apwenian side contains a(0) = 1 and the congruence involving the two successors at 2n + 1 and 2n + 2.",
+      "definitions": "Equality of the two remainders modulo two is the congruence in Definition 1. Both summands are inside the right-hand remainder.",
+      "dependencies": "The predicate uses only ordinary natural-number arithmetic and remainders, as specified by the source definition.",
+      "hypotheses": "The definition applies to natural-valued sequences, with the target supplying alphabet and fixed-point premises.",
+      "nonvacuity": "The binary period-doubling example has head 1 and realizes the local congruence by its even and odd recursions.",
+      "quantifiers": "The initial-value equality is a separate conjunct, and the congruence is quantified over all natural n.",
+      "scope_and_credit": "Definition 1 and Eq. (1) on p. 1 of Guo and Han’s paper introduce these exact conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In particular P(0) = 1 and P(1) = 0. These are also the first letters of the substitution fixed point.",
+      "clause": "period_doubling",
+      "conclusion": "Values are binary because the even output is 1 and the odd output subtracts a natural value from 1. Each morphism image block agrees with the recursion.",
+      "definitions": "Even indices return 1. At index 2n + 1, natural-number division by two yields n, giving 1 minus the value at n.",
+      "dependencies": "Mathlib supplies the arithmetic used for the decreasing argument. The definition in Target.lean fixes the reference sequence.",
+      "hypotheses": "The odd branch only recurs from a positive odd index to its strictly smaller half. The even branch includes zero.",
+      "nonvacuity": "The recursive P supplies an actual infinite binary reference sequence with the required starting value.",
+      "quantifiers": "The function gives a value at every natural index, and the two displayed laws hold for each natural n.",
+      "scope_and_credit": "Example 2 on p. 3 gives the recursion and §4 on p. 7 gives the substitution 1 ↦ 10 and 0 ↦ 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified parity agreement includes index zero. Here P(0) = 1 and the alphabet’s sole odd letter is 1.",
+      "clause": "equivalence",
+      "conclusion": "The Lean biconditional gives both implications between apwenianity and termwise parity agreement with the reference P.",
+      "definitions": "A period-doubling-like sequence agrees in parity with P. Since P(n) is 0 or 1, its remainder modulo two equals P(n).",
+      "dependencies": "The conclusion uses the two definitions in the frozen file and relies on the explicitly stated alphabet and fixed-point conditions.",
+      "hypotheses": "The hypotheses constrain the alphabet and the fixed point while allowing either side of the equivalence to be evaluated.",
+      "nonvacuity": "The binary period-doubling fixed point is within the target domain, so the statement has an admissible instance.",
+      "quantifiers": "The equivalence is asserted for every admissible alphabet, morphism and sequence. The right side quantifies over every natural index.",
+      "scope_and_credit": "Guo and Han pose both directions for all these alphabets in Conjecture 2. Their Theorem 2 covers {0, 1, 2}, and TrureTuring gives the full formal result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad58a9e54092f3cebaa6e7fdc03504a9c76b5f43f188f07fbbbbab57720609ab",
+  "repository": "lean4human/L4H-20261210-050819-8294-GuoHanOneOddLetterApwenian",
+  "reviewer_operation": "site-review-DKUzJN4j3kDv2BKlXVcpwXisZbewlJmr6sg4GcSG0hU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2 on p. 11 states a two-way characterization of purely automatic sequences over a finite alphabet containing 1 and even letters. Definition 1 and Eq. (1) on p. 1, the domain and morphism definitions on p. 2, Example 2 on p. 3 and §4 on p. 7 supply every convention expanded in the frozen manuscript. The eight clause pairs cover the alphabet, sequence values, uniform length, morphism closure, fixed point, both predicates and the equivalence. The binary result cited on p. 11 and the paper’s Theorem 2 for {0, 1, 2} have their own narrower scopes. Conjecture 1 on p. 6 asks for a separate level-generation representation.",
+  "source_digest": "2b7d51335afb31aa26ee5ddfaafe514fc537f1bcf3eb68eec295cb90d7cdd62b",
+  "target_id": "proposition"
+}
